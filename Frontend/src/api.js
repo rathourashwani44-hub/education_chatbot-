@@ -1,0 +1,19 @@
+import { API_URL } from './config';
+
+export async function api(path, { method = 'GET', body } = {}) {
+  const res = await fetch(`${API_URL}${path}`, {
+    method,
+    credentials: 'include',
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.message || 'Request failed');
+    err.field = data.field;
+    err.status = res.status;
+    err.code = data.code;
+    throw err;
+  }
+  return data;
+}

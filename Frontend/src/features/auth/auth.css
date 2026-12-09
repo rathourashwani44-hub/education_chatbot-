@@ -1,0 +1,161 @@
+
+.auth-page {
+  --amber: #fdb10b;
+  --amber-light: #ffc23a;
+  --amber-dark: #d8940a;
+  --grey: #ececec;
+  --grey-light: #ffffff;
+  --grey-dark: #cfcfcf;
+  --text: #111;
+
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: "Montserrat", sans-serif;
+  background: linear-gradient(90deg, var(--amber) 50%, var(--grey) 50%);
+}
+
+.auth-page .auth-container {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 600px;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--grey);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
+}
+
+/* ---------- forms ---------- */
+.auth-page .form-box {
+  position: absolute;
+  top: 0; left: 0;
+  width: 50%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px;
+  padding: 0 48px;
+  transition: transform .7s ease, opacity .5s ease;
+}
+.auth-page .form-box h1 { font-size: 2.6rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.auth-page .sign-up { opacity: 0; pointer-events: none; }
+.auth-page .auth-container.active .sign-in { transform: translateX(100%); opacity: 0; pointer-events: none; }
+.auth-page .auth-container.active .sign-up { transform: translateX(100%); opacity: 1; pointer-events: auto; }
+
+.auth-page .socials { display: flex; gap: 22px; margin-bottom: 8px; }
+.auth-page .socials a {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #222; text-decoration: none; font-size: 1.05rem;
+  background: var(--grey);
+  box-shadow: 6px 6px 12px var(--grey-dark), -6px -6px 12px var(--grey-light);
+  transition: box-shadow .2s;
+}
+.auth-page .socials a:hover, .auth-page .socials a:focus-visible {
+  outline: none;
+  box-shadow: inset 4px 4px 8px var(--grey-dark), inset -4px -4px 8px var(--grey-light);
+}
+
+/* Bootstrap .form-control, restyled */
+.auth-page .auth-input.form-control {
+  height: 56px;
+  border: none; border-radius: 18px;
+  padding: 0 28px;
+  font: 400 1rem "Noto Sans", sans-serif;
+  color: var(--text);
+  background: var(--grey);
+  box-shadow: 6px 6px 12px var(--grey-dark), -6px -6px 12px var(--grey-light);
+  transition: box-shadow .2s;
+}
+.auth-page .auth-input.form-control::placeholder { color: #8d8d8d; }
+.auth-page .auth-input.form-control:focus {
+  background: var(--grey);
+  color: var(--text);
+  outline: none;
+  box-shadow: inset 5px 5px 10px var(--grey-dark), inset -5px -5px 10px var(--grey-light);
+}
+.auth-page .auth-input.form-control[aria-invalid="true"] {
+  box-shadow: inset 5px 5px 10px var(--grey-dark), inset -5px -5px 10px var(--grey-light), 0 0 0 2px #d93025;
+}
+
+/* Bootstrap .btn, restyled */
+.auth-page .btn.auth-btn {
+  min-width: 180px; height: 52px;
+  border: none; border-radius: 20px;
+  font: 700 .95rem "Noto Sans", sans-serif;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: #444;
+  background: var(--grey);
+  box-shadow: 6px 6px 12px var(--grey-dark), -6px -6px 12px var(--grey-light);
+  transition: box-shadow .2s;
+}
+.auth-page .btn.auth-btn:hover, .auth-page .btn.auth-btn:focus-visible, .auth-page .btn.auth-btn:active {
+  color: #444;
+  background: var(--grey);
+  outline: none;
+  box-shadow: inset 4px 4px 8px var(--grey-dark), inset -4px -4px 8px var(--grey-light);
+}
+.auth-page .btn.auth-btn:disabled { opacity: .6; }
+
+.auth-page .link { color: #333; font-size: 1rem; text-decoration: none; }
+.auth-page .link:hover { text-decoration: underline; }
+
+.auth-page .message { min-height: 1.2em; margin: 0; font-size: .85rem; color: #d93025; text-align: center; }
+
+/* ---------- sliding overlay ---------- */
+.auth-page .overlay {
+  position: absolute; top: 0; left: 50%;
+  width: 50%; height: 100%;
+  background: var(--amber);
+  color: #fff;
+  overflow: hidden;
+  border-radius: 0 32px 32px 0;
+  transition: transform .7s ease;
+  z-index: 5;
+}
+.auth-page .auth-container.active .overlay { transform: translateX(-100%); border-radius: 32px 0 0 32px; }
+
+.auth-page .panel {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 18px; padding: 0 48px; text-align: center;
+  transition: opacity .5s ease;
+}
+.auth-page .panel h2 { font-size: 2.6rem; font-weight: 800; line-height: 1.2; }
+.auth-page .panel p { font-size: 1.05rem; opacity: .9; margin-bottom: 14px; }
+.auth-page .panel.alt { opacity: 0; pointer-events: none; }
+.auth-page .auth-container.active .panel.main { opacity: 0; pointer-events: none; }
+.auth-page .auth-container.active .panel.alt { opacity: 1; pointer-events: auto; }
+
+.auth-page .btn.auth-btn.amber {
+  color: #fff;
+  background: var(--amber);
+  box-shadow: 6px 6px 12px var(--amber-dark), -6px -6px 12px var(--amber-light);
+}
+.auth-page .btn.auth-btn.amber:hover, .auth-page .btn.auth-btn.amber:focus-visible, .auth-page .btn.auth-btn.amber:active {
+  color: #fff;
+  background: var(--amber);
+  box-shadow: inset 4px 4px 8px var(--amber-dark), inset -4px -4px 8px var(--amber-light);
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  .auth-page { background: var(--grey); padding: 0; }
+  .auth-page .auth-container { height: auto; min-height: 100vh; border-radius: 0; display: flex; flex-direction: column; }
+  .auth-page .form-box, .auth-page .overlay, .auth-page .panel { position: static; width: 100%; transform: none !important; }
+  .auth-page .form-box { padding: 40px 28px; }
+  .auth-page .sign-up { display: none; opacity: 1; pointer-events: auto; }
+  .auth-page .auth-container.active .sign-in { display: none; }
+  .auth-page .auth-container.active .sign-up { display: flex; }
+  .auth-page .overlay { border-radius: 0 !important; padding: 40px 0; order: 2; }
+  .auth-page .panel.alt { display: none; }
+  .auth-page .auth-container.active .panel.main { display: none; }
+  .auth-page .auth-container.active .panel.alt { display: flex; }
+  .auth-page .panel h2 { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page * { transition: none !important; }
+}

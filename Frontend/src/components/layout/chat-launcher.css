@@ -1,0 +1,53 @@
+/* Floating AI chat button (bottom-left). Colours come from the site theme variables. */
+.chat-launcher {
+  --cl-size: 56px;
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 1030;
+  display: inline-flex; align-items: center; gap: 0;
+  height: var(--cl-size); min-width: var(--cl-size);
+  padding: 0; border-radius: 999px;
+  color: var(--gec-accent-contrast, #1b1b1b);
+  background: var(--gec-accent, #f5b342);
+  box-shadow: 0 10px 26px rgba(245, 179, 66, .45), 0 2px 6px rgba(0, 0, 0, .15);
+  text-decoration: none; font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.chat-launcher:hover, .chat-launcher:focus-visible {
+  color: var(--gec-accent-contrast, #1b1b1b);
+  background: var(--gec-accent-strong, #e6a12e);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(245, 179, 66, .55), 0 3px 8px rgba(0, 0, 0, .18);
+}
+.chat-launcher:focus-visible { outline: 3px solid var(--gec-accent-strong, #e6a12e); outline-offset: 4px; }
+
+.chat-launcher-icon {
+  position: relative; flex: none; width: var(--cl-size); height: var(--cl-size);
+  display: grid; place-items: center;
+}
+.chat-launcher-icon svg { transition: transform .3s ease; }
+.chat-launcher:hover .chat-launcher-icon svg { transform: rotate(-8deg) scale(1.08); }
+.chat-launcher-dot {
+  position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%;
+  background: #22c55e; border: 2px solid var(--gec-accent, #f5b342);
+  animation: cl-pulse 2.4s infinite;
+}
+@keyframes cl-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .7); }
+  70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* Label is shown on wider screens; on phones it collapses to a round icon button */
+.chat-launcher-label {
+  max-width: 0; overflow: hidden; white-space: nowrap; font-size: .95rem;
+  transition: max-width .3s ease, padding .3s ease;
+}
+@media (min-width: 576px) {
+  .chat-launcher { padding-right: 18px; }
+  .chat-launcher-label { max-width: 90px; padding-right: 4px; }
+}
+@media (max-width: 575.98px) {
+  .chat-launcher { left: 1rem; bottom: 1rem; --cl-size: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher, .chat-launcher-icon svg, .chat-launcher-dot { transition: none; animation: none; }
+}

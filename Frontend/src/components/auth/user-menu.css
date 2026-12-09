@@ -1,0 +1,72 @@
+/* Colours follow the site theme (light/dark); .um-light pins them for always-light pages like the chat. */
+.um {
+  --um-bg: var(--gec-bg, #fff);
+  --um-fg: var(--gec-fg, #1b1b1b);
+  --um-muted: var(--gec-fg-muted, #6b7280);
+  --um-border: var(--gec-border, #e5e7eb);
+  --um-accent: var(--gec-accent, #ee9b00);
+  --um-hover: var(--gec-bg-alt, #f3f4f6);
+  position: relative;
+  display: inline-flex;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+.um.um-light {
+  --um-bg: #fff; --um-fg: #2e2b27; --um-muted: #8a7f70;
+  --um-border: #f0e4d0; --um-accent: #f5b342; --um-hover: #fff5e6;
+}
+
+.um .um-trigger {
+  width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 2px solid var(--um-accent); background: var(--um-bg);
+  display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  transition: box-shadow .2s ease, transform .15s ease;
+}
+.um .um-trigger:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--um-accent) 25%, transparent); }
+.um .um-trigger:active { transform: scale(.96); }
+.um .um-trigger:focus-visible { outline: 3px solid var(--um-accent); outline-offset: 3px; }
+.um .um-trigger img, .um .um-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.um .um-initials {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  background: var(--um-accent); color: #001219; font-family: "Poppins", sans-serif; font-weight: 700; font-size: .85rem;
+}
+
+.um .um-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 2000;
+  width: 290px; max-width: calc(100vw - 24px); padding: 8px;
+  background: var(--um-bg); color: var(--um-fg);
+  border: 1px solid var(--um-border); border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .22);
+  animation: um-pop .14s ease-out;
+  text-align: left;
+}
+@keyframes um-pop { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.um .um-head { display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px; }
+.um .um-big {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+  border: 2px solid var(--um-accent); display: grid; place-items: center;
+}
+.um .um-big .um-initials { font-size: 1.05rem; }
+.um .um-id { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.um .um-name { font-size: .98rem; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.um .um-email { font-size: .8rem; color: var(--um-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.um .um-plan {
+  align-self: flex-start; margin-top: 5px; padding: 2px 9px; border-radius: 999px;
+  font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--um-hover); color: var(--um-muted); border: 1px solid var(--um-border);
+}
+.um .um-plan.is-premium { background: var(--um-accent); border-color: var(--um-accent); color: #001219; }
+
+.um .um-sep { height: 1px; margin: 6px 4px; background: var(--um-border); }
+.um .um-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 10px 12px; border: 0; border-radius: 10px; background: transparent;
+  color: var(--um-fg); font: inherit; font-size: .92rem; font-weight: 600; text-decoration: none; text-align: left; cursor: pointer;
+}
+.um .um-item i { font-size: 1.05rem; color: var(--um-muted); }
+.um .um-item:hover, .um .um-item:focus-visible { background: var(--um-hover); color: var(--um-fg); outline: none; }
+.um .um-item:hover i { color: var(--um-accent); }
+.um .um-signout:hover, .um .um-signout:hover i { color: #d93025; }
+.um .um-item:disabled { opacity: .6; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) { .um .um-menu { animation: none; } }

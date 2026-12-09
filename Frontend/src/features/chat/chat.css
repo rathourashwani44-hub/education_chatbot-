@@ -1,0 +1,244 @@
+/* Theme layer on top of Bootstrap 5 */
+.educhat-root {
+  --accent: #f5b342;
+  --accent-dark: #e6a12e;
+  --ink: #2e2b27;
+  --muted: #b8a68b;
+  --line: #f0e4d0;
+  --cream: #fefcf5;
+}
+
+.educhat-root, .educhat-root, .educhat-root { height: 100%; }
+.educhat-root {
+  font-family: "Alan Sans", sans-serif;
+  background: #f9f7f2;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.educhat-root .app { width: 100vw; height: 100vh; background: #fff; overflow: hidden; position: relative; }
+
+/* ---------- Sidebar ---------- */
+.educhat-root .sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--cream);
+  border-right: 1px solid #f0e9db;
+  padding: 24px 16px;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, .02);
+  z-index: 100;
+  transition: transform .3s ease;
+}
+.educhat-root .sidebar-header h2 { font-size: 1.25rem; font-weight: 600; }
+.educhat-root .sidebar-logo {
+  font-size: 20px; color: var(--accent); background: #fff5e6;
+  padding: 6px 8px; border-radius: 12px;
+}
+.educhat-root .new-chat-btn {
+  background: var(--accent); color: #fff; font-weight: 600; font-size: .9rem; padding: 12px 16px;
+  box-shadow: 0 8px 16px -6px rgba(245, 179, 66, .4);
+  transition: all .25s ease;
+}
+.educhat-root .new-chat-btn:hover, .educhat-root .btn-dashboard:hover {
+  background: var(--accent-dark); color: #fff; transform: translateY(-1px);
+  box-shadow: 0 12px 20px -8px rgba(245, 179, 66, .6);
+}
+.educhat-root .search-box {
+  background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 8px 16px;
+}
+.educhat-root .search-box i { color: var(--muted); }
+.educhat-root .search-box input { font-size: .9rem; color: var(--ink); }
+.educhat-root .search-box input::placeholder { color: #cbbda8; }
+
+.educhat-root .history-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+.educhat-root .clear-history { font-size: .7rem; text-transform: none; letter-spacing: 0; color: #d4b28c; cursor: pointer; }
+.educhat-root .clear-history:hover { color: var(--accent); }
+
+.educhat-root .history-list { overflow-y: auto; min-height: 0; padding-right: 4px; scrollbar-width: thin; scrollbar-color: #f0dbb8 transparent; }
+.educhat-root .history-item {
+  padding: 10px 12px; border-radius: 14px; border: 1px solid transparent; cursor: pointer;
+  transition: all .2s ease;
+}
+.educhat-root .history-item:hover { background: #fff9ed; border-color: #f5e6d2; }
+.educhat-root .history-item.active { background: #fff5e6; border-color: #f5d9b0; }
+.educhat-root .history-icon {
+  font-size: 16px; color: var(--accent); background: #fff5e6; padding: 5px 6px; border-radius: 10px;
+}
+.educhat-root .history-info { overflow: hidden; }
+.educhat-root .history-text { font-size: .9rem; color: #4a423a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.educhat-root .history-time { font-size: .65rem; color: var(--muted); margin-top: 2px; }
+.educhat-root .delete-history { opacity: 0; color: #d4b28c; border-radius: 50%; width: 26px; height: 26px; line-height: 1; transition: all .2s; }
+.educhat-root .history-item:hover .delete-history { opacity: 1; }
+.educhat-root .delete-history:hover { background: #ffebe6; color: #ff4d4d; }
+
+/* ---------- Main ---------- */
+.educhat-root .main-chat { min-width: 0; background: #fff; overflow: hidden; }
+
+.educhat-root .chat-header { padding: 16px 24px; border-bottom: 1px solid #f5efe6; }
+.educhat-root .avatar-ai {
+  width: 42px; height: 42px; background: #fef3d9; border-radius: 14px;
+  box-shadow: 0 6px 12px rgba(245, 179, 66, .15);
+}
+.educhat-root .avatar-ai svg { width: 28px; height: 28px; animation: ec-float 3s ease-in-out infinite; }
+@keyframes ec-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.educhat-root .header-info h3 { font-size: 1.1rem; font-weight: 600; }
+.educhat-root .header-info span { font-size: .8rem; color: var(--muted); }
+.educhat-root .online-dot { font-size: 8px; color: #4caf50; }
+.educhat-root .mobile-menu-btn { font-size: 28px; color: var(--accent); line-height: 1; }
+
+.educhat-root .btn-dashboard {
+  background: var(--accent); color: #fff; font-weight: 600; font-size: .9rem; padding: 10px 22px;
+  box-shadow: 0 8px 16px -6px rgba(245, 179, 66, .4); transition: all .25s ease;
+}
+
+/* ---------- Messages ---------- */
+.educhat-root .chat-body {
+  flex: 1; min-height: 0; padding: 24px 28px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: #f0dbb8 transparent;
+}
+.educhat-root .message { max-width: 85%; animation: ec-messageFade .3s ease forwards; }
+@keyframes ec-messageFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.educhat-root .bot-message { align-self: flex-start; }
+.educhat-root .user-message { align-self: flex-end; flex-direction: row-reverse; }
+
+.educhat-root .message .avatar { width: 36px; height: 36px; border-radius: 12px; background: #fef3d9; }
+.educhat-root .message .avatar svg { width: 22px; height: 22px; }
+.educhat-root .user-message .avatar { background: var(--accent); color: #fff; font-size: 20px; }
+
+.educhat-root .message-content { max-width: 100%; }
+.educhat-root .message-text {
+  padding: 12px 18px; border-radius: 20px; font-size: .95rem; line-height: 1.55; word-break: break-word;
+  background: #f8f6f2; color: var(--ink); border: 1px solid #f0e9db;
+}
+.educhat-root .user-message .message-text { background: var(--accent); color: #fff; border: none; border-bottom-right-radius: 6px; }
+.educhat-root .bot-message .message-text { border-bottom-left-radius: 6px; }
+
+.educhat-root .attachment { max-width: 220px; max-height: 180px; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); align-self: flex-end; }
+.educhat-root .user-message .attachment { align-self: flex-end; }
+
+.educhat-root .thinking-indicator { padding: 6px 0; }
+.educhat-root .thinking-indicator .dot {
+  width: 8px; height: 8px; background: var(--accent); border-radius: 50%; opacity: .6;
+  animation: ec-dotPulse 1.4s infinite ease-in-out;
+}
+.educhat-root .thinking-indicator .dot:nth-child(2) { animation-delay: .2s; }
+.educhat-root .thinking-indicator .dot:nth-child(3) { animation-delay: .4s; }
+@keyframes ec-dotPulse { 0%, 80%, 100% { transform: scale(.8); opacity: .5; } 40% { transform: scale(1.2); opacity: 1; } }
+
+/* AI-formatted content */
+.educhat-root .message-text strong, .educhat-root .message-text b { font-weight: 700; color: #1e1b18; }
+.educhat-root .message-text h1 { font-size: 1.5rem; font-weight: 800; margin: 14px 0 8px; border-bottom: 2px solid #f5d9b0; padding-bottom: 4px; }
+.educhat-root .message-text h2 { font-size: 1.3rem; font-weight: 700; margin: 12px 0 6px; }
+.educhat-root .message-text h3 { font-size: 1.15rem; font-weight: 700; margin: 10px 0 5px; }
+.educhat-root .message-text h4 { font-size: 1.05rem; font-weight: 700; margin: 8px 0 4px; }
+.educhat-root .message-text h1, .educhat-root .message-text h2, .educhat-root .message-text h3, .educhat-root .message-text h4 { color: #1a1714; line-height: 1.3; }
+.educhat-root .message-text h1:first-child, .educhat-root .message-text h2:first-child, .educhat-root .message-text h3:first-child, .educhat-root .message-text h4:first-child { margin-top: 0; }
+.educhat-root .message-text ul, .educhat-root .message-text ol { margin: 6px 0 6px 20px; padding: 0; }
+.educhat-root .message-text li { margin-bottom: 4px; }
+.educhat-root .message-text blockquote {
+  border-left: 3px solid var(--accent); margin: 8px 0; padding: 4px 12px;
+  background: #fff9ed; border-radius: 0 8px 8px 0; color: #5a4f43;
+}
+.educhat-root .emoji-badge { display: inline-block; font-size: 1.2rem; margin-right: 6px; vertical-align: middle; }
+
+/* ---------- Footer ---------- */
+.educhat-root .chat-footer { position: relative; padding: 16px 28px 24px; border-top: 1px solid #f5efe6; background: #fff; }
+.educhat-root .chat-form {
+  background: var(--cream); border: 1px solid var(--line); border-radius: 40px;
+  padding: 6px 6px 6px 20px; box-shadow: 0 6px 18px rgba(245, 179, 66, .06); transition: all .2s ease;
+}
+.educhat-root .chat-form:focus-within { border-color: var(--accent); box-shadow: 0 8px 22px rgba(245, 179, 66, .12); }
+.educhat-root .message-input { resize: none; max-height: 120px; min-height: 48px; font-size: 1rem; line-height: 1.4; color: var(--ink); }
+.educhat-root .message-input::placeholder { color: #cbbda8; }
+
+.educhat-root .ctrl-btn {
+  width: 42px; height: 42px; border: none; border-radius: 50%; background: #fff; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: all .2s ease;
+}
+.educhat-root .ctrl-btn:hover { background: #fff3e0; color: var(--accent); }
+.educhat-root .send-btn { background: var(--accent); color: #fff; }
+.educhat-root .send-btn:hover { background: var(--accent-dark); color: #fff; }
+
+.educhat-root .file-upload-wrapper { position: relative; width: 42px; height: 42px; }
+.educhat-root .file-upload-wrapper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.educhat-root .cancel-btn { position: absolute; inset: 0; background: rgba(255, 255, 255, .55); color: #ff4d4d; }
+
+.educhat-root .emoji-picker-wrap { position: absolute; left: 50%; bottom: calc(100% - 8px); transform: translateX(-50%); z-index: 100; }
+.educhat-root .emoji-picker-wrap em-emoji-picker {
+  max-width: 360px; max-height: 360px; border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .08); border: 1px solid var(--line);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) { .educhat-root .sidebar { width: 240px; } }
+
+@media (max-width: 767.98px) {
+  .educhat-root .sidebar {
+    position: absolute; inset: 0 auto 0 0; transform: translateX(-100%);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, .05);
+  }
+  .educhat-root .sidebar.active { transform: translateX(0); }
+  .educhat-root .sidebar-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .2); z-index: 90; }
+  .educhat-root .btn-dashboard { padding: 8px 14px; font-size: .8rem; }
+  .educhat-root .message { max-width: 95%; }
+  .educhat-root .chat-body { padding: 16px; }
+  .educhat-root .chat-footer { padding: 12px 16px 20px; }
+}
+
+/* Added during merge: the chat page owns the full viewport inside the larger site */
+.educhat-root { position: fixed; inset: 0; z-index: 1050; }
+
+/* ---------- Responsive + polish (merged in with the responsive pass) ---------- */
+/* dvh = dynamic viewport height: on phones the browser address bar no longer hides the chat input */
+.educhat-root .app { height: 100vh; height: 100dvh; }
+.educhat-root .chat-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.educhat-root .header-info { min-width: 0; }
+.educhat-root .header-info > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.educhat-root .chat-header { gap: 8px; }
+.educhat-root .chat-header > .d-flex { min-width: 0; }
+.educhat-root .chat-header .btn-dashboard { white-space: nowrap; }
+
+/* Welcome + suggested questions (shown only in an empty chat) */
+.educhat-root .welcome { display: flex; flex-direction: column; gap: 20px; }
+.educhat-root .suggestions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-left: 52px; }
+.educhat-root .suggestion {
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  padding: 12px 14px; border-radius: 16px; background: #fff; color: #4a423a;
+  border: 1px solid var(--line); font-size: .9rem; line-height: 1.35; cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.educhat-root .suggestion i { flex: none; color: var(--accent); background: #fff5e6; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; }
+.educhat-root .suggestion:hover { background: #fff9ed; border-color: #f5d9b0; transform: translateY(-2px); }
+.educhat-root .suggestion:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Message bubbles and the composer never overflow their column */
+.educhat-root .message-content { min-width: 0; }
+.educhat-root .chat-form { min-width: 0; }
+.educhat-root .message-input { min-width: 0; width: 100%; }
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .educhat-root .chat-header, .educhat-root .chat-body, .educhat-root .chat-footer { padding-left: 16px; padding-right: 16px; }
+  .educhat-root .suggestions { padding-left: 0; }
+}
+
+/* Phone */
+@media (max-width: 767.98px) {
+  .educhat-root .chat-header { padding-top: 12px; padding-bottom: 12px; }
+  .educhat-root .avatar-ai { width: 36px; height: 36px; border-radius: 12px; }
+  .educhat-root .avatar-ai svg { width: 24px; height: 24px; }
+  .educhat-root .message { max-width: 94%; }
+  .educhat-root .suggestions { grid-template-columns: 1fr; }
+  .educhat-root .suggestion { padding: 10px 12px; }
+  .educhat-root .btn-dashboard .btn-text { display: none; }
+  .educhat-root .btn-dashboard { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50% !important; }
+}
+
+/* Small phones (≈ 360px and below) */
+@media (max-width: 420px) {
+  .educhat-root .status-line { display: none; }
+  .educhat-root .header-info h3 { font-size: 1rem; }
+  .educhat-root .chat-header > .d-flex:first-child { gap: 8px !important; }
+  .educhat-root .chat-header .d-flex.gap-2 { gap: 6px !important; }
+  .educhat-root .chat-footer { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
