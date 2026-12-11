@@ -13,8 +13,24 @@ const { CLIENT_URL } = process.env;
 
 const app = express();
 app.set('trust proxy', 1);
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://education-chatbot-ruddy.vercel.app'
+];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    callback(new Error('CORS blocked: ' + origin));
+  },
+  credentials: true
+}));
+
 app.use(helmet());
-app.use(cors({ origin: CLIENT_URL, credentials: true }));
 
 
 app.post('/api/payment/webhook', webhookParser, webhook);
