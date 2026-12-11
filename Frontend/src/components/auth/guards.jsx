@@ -24,6 +24,16 @@ export function RequireAuth({ children }) {
   return children;
 }
 
+/** Premium members only. Signed-out visitors go to sign-in; signed-in free users go to pricing. */
+export function RequirePremium({ children }) {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+  if (loading) return <FullPageSpinner />;
+  if (!user) return <Navigate to="/signin" replace state={{ from: location }} />;
+  if (!user.isPremium) return <Navigate to="/pricing" replace />;
+  return children;
+}
+
 /** Sign-in page is only for signed-out visitors; signed-in ones continue to where they were going. */
 export function PublicOnly({ children }) {
   const { user, loading } = useAuth();

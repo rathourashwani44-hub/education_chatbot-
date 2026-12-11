@@ -10,14 +10,13 @@ export function PaymentSuccess() {
   const [params] = useSearchParams();
   const sessionId = params.get('session_id');
   const { setUser, refresh } = useAuth();
-  const [state, setState] = useState(sessionId ? 'checking' : 'error'); // checking | paid | pending | error
+  const [state, setState] = useState(sessionId ? 'checking' : 'error'); 
 
   useEffect(() => {
     if (!sessionId) return;
     let cancelled = false;
 
     (async () => {
-      // Ask the server to verify the Stripe session (works even if the webhook is delayed or not running).
       for (let attempt = 0; attempt < 5 && !cancelled; attempt++) {
         try {
           const res = await api(`/api/payment/confirm?session_id=${encodeURIComponent(sessionId)}`);
@@ -52,7 +51,7 @@ export function PaymentSuccess() {
         {state === 'checking' && <div className="spinner-border mt-4" style={{ color: 'var(--gec-accent)' }} role="status" />}
         {state !== 'checking' && (
           <div className="d-flex gap-3 justify-content-center flex-wrap mt-4">
-            <Link to="/" className="btn btn-pill primary cta m-0">Start learning</Link>
+            <Link to={state === 'paid' ? '/learn' : '/'} className="btn btn-pill primary cta m-0">Start learning</Link>
             <Link to="/chat" className="btn btn-pill cta m-0">Open AI assistant</Link>
           </div>
         )}

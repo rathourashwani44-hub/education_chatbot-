@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { RequireAuth, PublicOnly, FullPageSpinner } from './components/auth/guards';
+import { RequireAuth, RequirePremium, PublicOnly, FullPageSpinner } from './components/auth/guards';
 import { REQUIRE_LOGIN_FOR_HOME } from './config';
 
 import HomePage from './pages/HomePage';
@@ -9,8 +9,8 @@ import OAuthCallback from './pages/OAuthCallback';
 import PricingPage from './pages/PricingPage';
 import { PaymentSuccess, PaymentCancel } from './pages/PaymentResult';
 
-// The chatbot pulls in emoji-mart + dompurify, so it only loads when someone opens /chat.
 const ChatPage = lazy(() => import('./pages/ChatPage'));
+const LearningDashboardPage = lazy(() => import('./pages/LearningDashboardPage'));
 
 export default function App() {
   const home = <HomePage />;
@@ -29,6 +29,9 @@ export default function App() {
         <Route path="/pricing" element={<RequireAuth><PricingPage /></RequireAuth>} />
         <Route path="/payment/success" element={<RequireAuth><PaymentSuccess /></RequireAuth>} />
         <Route path="/payment/cancel" element={<RequireAuth><PaymentCancel /></RequireAuth>} />
+
+        {/* Premium members: "View Course" lands here */}
+        <Route path="/learn" element={<RequirePremium><LearningDashboardPage /></RequirePremium>} />
 
         {/* Header "AI" button -> chatbot (sign-in required) */}
         <Route path="/chat" element={<RequireAuth><ChatPage /></RequireAuth>} />

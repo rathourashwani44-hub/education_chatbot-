@@ -54,6 +54,7 @@ export default function UserMenu({ tone = 'auto' }) {
   const planLabel = user.isPremium ? `${user.plan.toUpperCase()} member` : 'Free account';
   const links = [
     { to: '/', label: 'Home', icon: 'bi-house-door' },
+    ...(user.isPremium ? [{ to: '/learn', label: 'My learning', icon: 'bi-mortarboard' }] : []),
     { to: '/pricing', label: user.isPremium ? 'Your plan' : 'Upgrade to premium', icon: 'bi-gem' },
     { to: '/chat', label: 'AI assistant', icon: 'bi-robot' },
   ].filter((l) => l.to !== pathname);

@@ -1,6 +1,11 @@
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../AuthContext';
 
 export default function Courses() {
+  const { user } = useAuth();
+  // Premium members go straight to their learning dashboard; everyone else sees the plans.
+  const courseHref = user?.isPremium ? '/learn' : '/pricing';
+
   return (
     <section className="section section-alt" id="courses">
             <div className="container">
@@ -21,14 +26,14 @@ export default function Courses() {
                     </div>
                     <div className="course-body">
                       <div className="stars" aria-label="Rated 5 out of 5">★★★★★</div>
-                      <h3><Link to="/pricing">Web Development</Link></h3>
+                      <h3><Link to={courseHref}>Web Development</Link></h3>
                       <div className="course-meta">
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>06 Months</span>
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>1.2k Enrolled</span>
                       </div>
                       <div className="course-foot">
                         <span className="small text-muted-2">Computer</span>
-                        <Link to="/pricing" className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+                        <Link to={courseHref} className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
                       </div>
                     </div>
                   </article>
@@ -43,14 +48,14 @@ export default function Courses() {
                     </div>
                     <div className="course-body">
                       <div className="stars" aria-label="Rated 5 out of 5">★★★★★</div>
-                      <h3><Link to="/pricing">Accounting and Finance</Link></h3>
+                      <h3><Link to={courseHref}>Accounting and Finance</Link></h3>
                       <div className="course-meta">
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>08 Months</span>
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>980 Enrolled</span>
                       </div>
                       <div className="course-foot">
                         <span className="small text-muted-2">Diploma</span>
-                        <Link to="/pricing" className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+                        <Link to={courseHref} className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
                       </div>
                     </div>
                   </article>
@@ -65,14 +70,14 @@ export default function Courses() {
                     </div>
                     <div className="course-body">
                       <div className="stars" aria-label="Rated 5 out of 5">★★★★★</div>
-                      <h3><Link to="/pricing">Data Structures</Link></h3>
+                      <h3><Link to={courseHref}>Data Structures</Link></h3>
                       <div className="course-meta">
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>10 Months</span>
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>740 Enrolled</span>
                       </div>
                       <div className="course-foot">
                         <span className="small text-muted-2">Computer</span>
-                        <Link to="/pricing" className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+                        <Link to={courseHref} className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
                       </div>
                     </div>
                   </article>
@@ -87,14 +92,14 @@ export default function Courses() {
                     </div>
                     <div className="course-body">
                       <div className="stars" aria-label="Rated 5 out of 5">★★★★★</div>
-                      <h3><Link to="/pricing">Science and Engineering</Link></h3>
+                      <h3><Link to={courseHref}>Science and Engineering</Link></h3>
                       <div className="course-meta">
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>12 Months</span>
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>1.5k Enrolled</span>
                       </div>
                       <div className="course-foot">
                         <span className="small text-muted-2">Bachelor</span>
-                        <Link to="/pricing" className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+                        <Link to={courseHref} className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
                       </div>
                     </div>
                   </article>
@@ -109,14 +114,14 @@ export default function Courses() {
                     </div>
                     <div className="course-body">
                       <div className="stars" aria-label="Rated 5 out of 5">★★★★★</div>
-                      <h3><Link to="/pricing">Biology and Conservation</Link></h3>
+                      <h3><Link to={courseHref}>Biology and Conservation</Link></h3>
                       <div className="course-meta">
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>09 Months</span>
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>860 Enrolled</span>
                       </div>
                       <div className="course-foot">
                         <span className="small text-muted-2">Bachelor</span>
-                        <Link to="/pricing" className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+                        <Link to={courseHref} className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
                       </div>
                     </div>
                   </article>
@@ -131,14 +136,14 @@ export default function Courses() {
                     </div>
                     <div className="course-body">
                       <div className="stars" aria-label="Rated 5 out of 5">★★★★★</div>
-                      <h3><Link to="/pricing">Art and Design</Link></h3>
+                      <h3><Link to={courseHref}>Art and Design</Link></h3>
                       <div className="course-meta">
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>07 Months</span>
                         <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>1.1k Enrolled</span>
                       </div>
                       <div className="course-foot">
                         <span className="small text-muted-2">Diploma</span>
-                        <Link to="/pricing" className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+                        <Link to={courseHref} className="read-link m-0">View Course <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
                       </div>
                     </div>
                   </article>
@@ -146,7 +151,7 @@ export default function Courses() {
               </div>
 
               <div className="text-center mt-5 reveal">
-                <Link to="/pricing" className="btn-gec btn-gec-primary">Browse All Courses</Link>
+                <Link to={courseHref} className="btn-gec btn-gec-primary">Browse All Courses</Link>
               </div>
             </div>
           </section>
