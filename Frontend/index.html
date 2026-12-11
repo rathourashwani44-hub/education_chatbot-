@@ -1,99 +1,81 @@
-
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-
-    <!-- Website Title -->
-    <title>Educhat | Education & Learning Platform</title>
-
-    <!-- Website Favicon -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/edu-icon.svg"
-    />
-
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#4338CA" />
-
-    <!-- SEO Description -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Educhat</title>
+    <meta name="application-name" content="Educhat" />
+    <meta name="apple-mobile-web-app-title" content="Educhat" />
     <meta
       name="description"
-      content="Educhat is an online education platform offering expert guidance, quality courses, personalized learning, and AI-powered assistance to help students build skills and achieve their career goals."
-    />
+      content="Educhat is a modern education platform offering accredited courses, expert faculty, and a campus experience built to launch your career." />
+
+    <!-- Favicon (browser tab) and home-screen icon: public/favicon.svg -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <meta property="og:image" content="https://media.licdn.com/dms/image/v2/D5612AQExTBGYrXcV4g/article-cover_image-shrink_423_752/B56ZxLfdcuIAAY-/0/1770793064950?e=2147483647&v=beta&t=cgFhqSixC2dBEsOvCNiacx2tmp4pl7geHH-F31U0iAM" />
+    <!-- <meta name="theme-color" content="#fffffa" /> -->
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-
-    <meta
-      property="og:title"
-      content="Educhat | Education & Learning Platform"
-    />
-
+    <meta property="og:title" content="Educhat" />
     <meta
       property="og:description"
-      content="Learn new skills, explore courses, get expert guidance, and grow your career with Educhat."
+      content="Accredited courses, expert faculty, and a future-ready campus experience."
     />
 
-    <meta
-      property="og:image"
-      content="https://media.licdn.com/dms/image/v2/D5612AQExTBGYrXcV4g/article-cover_image-shrink_423_752/B56ZxLfdcuIAAY-/0/1770793064950?e=2147483647&v=beta&t=cgFhqSixC2dBEsOvCNiacx2tmp4pl7geHH-F31U0iAM"
-    />
-
-    <!-- Theme Setup -->
+    <!-- Set colour theme before paint to avoid a flash -->
     <script>
       (function () {
         try {
-          var theme = localStorage.getItem("gec-theme");
-
-          if (theme !== "light" && theme !== "dark") {
-            theme = window.matchMedia(
-              "(prefers-color-scheme: dark)"
-            ).matches
-              ? "dark"
-              : "light";
+          var t = localStorage.getItem("gec-theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
           }
-
-          document.documentElement.setAttribute(
-            "data-bs-theme",
-            theme
-          );
-        } catch (error) {
-          document.documentElement.setAttribute(
-            "data-bs-theme",
-            "light"
-          );
+          document.documentElement.setAttribute("data-bs-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-bs-theme", "light");
         }
       })();
     </script>
 
-    <!-- Google Fonts -->
+    <!-- Fonts: Poppins (headings) + Manrope (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
-
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;500;700;800&family=Poppins:wght@500;600;700;800&family=Alan+Sans:wght@300..900&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Loading screen styles: shown only until React starts -->
+    <style>
+      .boot-screen {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #fffffa;
+      }
+      [data-bs-theme="dark"] .boot-screen { background: #001219; }
+      .boot-logo {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.06); opacity: 0.85; }
+      }
+    </style>
   </head>
-
   <body>
-    <div id="root"></div>
-
-    <script
-      type="module"
-      src="/src/main.jsx"
-    ></script>
+    <div id="root">
+      <!-- Logo shown while the site loads; React replaces this once it starts -->
+      <div class="boot-screen" role="status" aria-label="Loading Educhat">
+        <img class="boot-logo" src="/educhat-logo.svg" alt="Educhat logo" width="96" height="96" />
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

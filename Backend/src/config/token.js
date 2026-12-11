@@ -8,10 +8,15 @@ export const signToken = (userId) =>
 
 export const verifyToken = (token) => jwt.verify(token, process.env.JWT_SECRET);
 
+// When the frontend and API are on different domains (e.g. site.com and api.site-host.com),
+// the browser only sends the cookie if it is SameSite=None and Secure.
+// Set COOKIE_CROSS_SITE=true, or deploy with NODE_ENV=production, to use these settings.
+const crossSite = process.env.COOKIE_CROSS_SITE === 'true' || process.env.NODE_ENV === 'production';
+
 const cookieOptions = () => ({
   httpOnly: true,
-  sameSite: 'lax',
-  secure: process.env.NODE_ENV === 'production',
+  sameSite: crossSite ? 'none' : 'lax',
+  secure: crossSite,
   maxAge: MAX_AGE,
 });
 

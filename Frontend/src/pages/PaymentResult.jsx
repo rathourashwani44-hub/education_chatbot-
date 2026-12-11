@@ -10,13 +10,14 @@ export function PaymentSuccess() {
   const [params] = useSearchParams();
   const sessionId = params.get('session_id');
   const { setUser, refresh } = useAuth();
-  const [state, setState] = useState(sessionId ? 'checking' : 'error'); 
+  const [state, setState] = useState(sessionId ? 'checking' : 'error'); // checking | paid | pending | error
 
   useEffect(() => {
     if (!sessionId) return;
     let cancelled = false;
 
     (async () => {
+      // Ask the server to verify the Stripe session (works even if the webhook is delayed or not running).
       for (let attempt = 0; attempt < 5 && !cancelled; attempt++) {
         try {
           const res = await api(`/api/payment/confirm?session_id=${encodeURIComponent(sessionId)}`);

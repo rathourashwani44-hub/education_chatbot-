@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Educhat logo">
+  <!-- Amber rounded tile -->
+  <rect x="0" y="0" width="512" height="512" rx="120" fill="#ee9b00"/>
+  <!-- Graduation cap in site navy -->
+  <g fill="#001219">
+    <polygon points="256,132 430,216 256,300 82,216"/>
+    <path d="M160 262 V334 C160 376 352 376 352 334 V262 L256 308 Z"/>
+    <rect x="392" y="216" width="18" height="110" rx="9"/>
+    <circle cx="401" cy="338" r="22"/>
+  </g>
+</svg>

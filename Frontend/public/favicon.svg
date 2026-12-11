@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#4338CA"/>
+
+  <!-- Open Book -->
+  <path d="M12 29 Q22 25 32 32 Q42 25 52 29
+           V47 Q42 43 32 50 Q22 43 12 47 Z"
+        fill="#FFFFFF"/>
+
+  <path d="M32 32 V50"
+        stroke="#4338CA"
+        stroke-width="2"
+        fill="none"/>
+
+  <!-- Graduation Cap -->
+  <path d="M8 20 L32 9 L56 20 L32 31 Z"
+        fill="#FACC15"/>
+
+  <path d="M49 23 V34"
+        stroke="#FACC15"
+        stroke-width="2.5"
+        stroke-linecap="round"/>
+
+  <circle cx="49" cy="36" r="2.5" fill="#FACC15"/>
+</svg>

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { RequireAuth, RequirePremium, PublicOnly, FullPageSpinner } from './components/auth/guards';
 import { REQUIRE_LOGIN_FOR_HOME } from './config';
+import useDocumentTitle from './hooks/useDocumentTitle';
 
 import HomePage from './pages/HomePage';
 import SignInPage from './pages/SignInPage';
@@ -9,10 +10,13 @@ import OAuthCallback from './pages/OAuthCallback';
 import PricingPage from './pages/PricingPage';
 import { PaymentSuccess, PaymentCancel } from './pages/PaymentResult';
 
+// The chatbot pulls in emoji-mart + dompurify, so it only loads when someone opens /chat.
 const ChatPage = lazy(() => import('./pages/ChatPage'));
+// Learning dashboard for premium members (student performance).
 const LearningDashboardPage = lazy(() => import('./pages/LearningDashboardPage'));
 
 export default function App() {
+  useDocumentTitle();
   const home = <HomePage />;
 
   return (

@@ -8,9 +8,7 @@ export default function Footer() {
         <div className="row g-4 g-lg-5">
           <div className="col-lg-4 col-md-6">
             <a className="brand-logo mb-3" href="#home" style={{ color: "#fff" }}>
-              <span className="brand-mark">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5" /><path d="M22 10v6" /></svg>
-              </span>
+              <span className="brand-mark"><img src="/educhat-logo.svg" alt="" width="40" height="40" /></span>
               Educhat<span className="brand-dot">.</span>
             </a>
             <p className="small mb-4">
