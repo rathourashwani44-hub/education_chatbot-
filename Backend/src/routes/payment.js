@@ -3,10 +3,11 @@ import Stripe from 'stripe';
 import requireAuth from '../middleware/requireAuth.js';
 import User from '../models/User.js';
 import Payment from '../models/Payment.js';
+import { CLIENT_URL, IS_PRODUCTION } from '../config/env.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
 
 const router = Router();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_missing');
-
 
 const PLANS = {
   plus: { priceId: process.env.STRIPE_PRICE_PLUS, amount: 1990, courseLimit: 5 },
@@ -65,7 +66,9 @@ router.post('/create-checkout-session', requireAuth, async (req, res) => {
   try {
     const planId = req.body?.plan;
     const plan = PLANS[planId];
-    if (!plan?.priceId) return res.status(400).json({ message: 'Invalid plan.' });
+    if (!plan) return res.status(400).json({ message: 'Invalid plan.' });
+    if (!plan.priceId || !process.env.STRIPE_SECRET_KEY)
+      return res.status(503).json({ message: 'Payments are not configured on the server yet.' });
 
     const user = req.user;
     if (user.isPremium)
@@ -87,8 +90,8 @@ router.post('/create-checkout-session', requireAuth, async (req, res) => {
       line_items: [{ price: plan.priceId, quantity: 1 }],
       metadata: { userId: String(user._id), plan: planId },
       subscription_data: { metadata: { userId: String(user._id), plan: planId } },
-      success_url: `${process.env.CLIENT_URL}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.CLIENT_URL}/payment/cancel`,
+      success_url: `${CLIENT_URL}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${CLIENT_URL}/payment/cancel`,
     });
 
     await Payment.create({
@@ -101,8 +104,11 @@ router.post('/create-checkout-session', requireAuth, async (req, res) => {
 
     res.json({ url: session.url });
   } catch (e) {
-    console.error('checkout error:', e.message);
-    res.status(500).json({ message: 'Could not start checkout.' });
+    console.error('checkout error:', e.type || '', e.message);
+    res.status(500).json({
+      message: 'Could not start checkout. Please try again.',
+      ...(IS_PRODUCTION ? {} : { detail: e.message }),
+    });
   }
 });
 
@@ -142,10 +148,10 @@ router.get('/confirm', requireAuth, async (req, res) => {
   }
 });
 
-router.get('/history', requireAuth, async (req, res) => {
-  const payments = await Payment.find({ user: req.user._id }).sort({ createdAt: -1 });
+router.get('/history', requireAuth, asyncHandler(async (req, res) => {
+  const payments = await Payment.find({ user: req.user._id }).sort({ createdAt: -1 }).lean();
   res.json({ payments });
-});
+}));
 
 export const webhookParser = express.raw({ type: 'application/json' });
 

@@ -1,8 +1,16 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { timeAgo } from "../utils/timeAgo";
 
-export default function Sidebar({ chats, currentId, open, onNew, onSelect, onDelete, onClear }) {
+/**
+ * Saved conversations (newest first). `chats` items are { id, title, updatedAt }.
+ * currentId === null means a new, unsaved chat is open.
+ */
+export default function Sidebar({ chats, currentId, open, loading, onNew, onSelect, onDelete, onClear }) {
   const [term, setTerm] = useState("");
-  const filtered = term ? chats.filter((c) => c.title.toLowerCase().includes(term.toLowerCase())) : chats;
+  const filtered = useMemo(() => {
+    const q = term.trim().toLowerCase();
+    return q ? chats.filter((c) => c.title.toLowerCase().includes(q)) : chats;
+  }, [chats, term]);
 
   return (
     <aside className={`sidebar d-flex flex-column ${open ? "active" : ""}`}>
@@ -21,6 +29,7 @@ export default function Sidebar({ chats, currentId, open, onNew, onSelect, onDel
           type="text"
           className="form-control border-0 shadow-none bg-transparent p-0"
           placeholder="Search conversations..."
+          aria-label="Search conversations"
           value={term}
           onChange={(e) => setTerm(e.target.value)}
         />
@@ -28,20 +37,29 @@ export default function Sidebar({ chats, currentId, open, onNew, onSelect, onDel
 
       <div className="history-label d-flex justify-content-between align-items-center px-2 mb-2">
         Recent
-        <span className="clear-history" role="button" onClick={onClear}>Clear all</span>
+        {chats.length > 0 && (
+          <span className="clear-history" role="button" tabIndex={0} onClick={onClear} onKeyDown={(e) => e.key === "Enter" && onClear()}>
+            Clear all
+          </span>
+        )}
       </div>
 
       <div className="history-list flex-grow-1 d-flex flex-column gap-1">
+        {loading && <div className="px-2 small text-muted">Loading your chats…</div>}
+        {!loading && chats.length === 0 && <div className="px-2 small text-muted">Your conversations will appear here.</div>}
         {filtered.map((chat) => (
           <div
             key={chat.id}
             className={`history-item d-flex align-items-center gap-3 ${chat.id === currentId ? "active" : ""}`}
+            role="button"
+            tabIndex={0}
             onClick={() => onSelect(chat.id)}
+            onKeyDown={(e) => e.key === "Enter" && onSelect(chat.id)}
           >
             <i className="bi bi-chat-dots history-icon" />
             <div className="history-info d-flex flex-column flex-grow-1">
               <span className="history-text">{chat.title}</span>
-              <span className="history-time">{chat.time}</span>
+              <span className="history-time">{timeAgo(chat.updatedAt)}</span>
             </div>
             <button
               className="delete-history btn p-0"

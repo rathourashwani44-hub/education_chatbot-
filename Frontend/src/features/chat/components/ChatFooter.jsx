@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import data from "@emoji-mart/data";
 import Picker from "@emoji-mart/react";
+import { prepareImage } from "../utils/prepareImage";
 
 export default function ChatFooter({ onSend }) {
   const [text, setText] = useState("");
   const [file, setFile] = useState(null); // { data, mime_type, preview }
   const [showPicker, setShowPicker] = useState(false);
+  const [imageError, setImageError] = useState("");
+  const [sending, setSending] = useState(false);
   const inputRef = useRef(null);
   const fileRef = useRef(null);
   const wrapRef = useRef(null);
@@ -30,25 +33,26 @@ export default function ChatFooter({ onSend }) {
   const submit = (e) => {
     e?.preventDefault();
     const trimmed = text.trim();
-    if (!trimmed && !file) return;
+    if ((!trimmed && !file) || sending) return;
     onSend(trimmed, file && { data: file.data, mime_type: file.mime_type }, file?.preview);
     setText("");
     setFile(null);
   };
 
-  const handleFile = (e) => {
+  const handleFile = async (e) => {
     const picked = e.target.files[0];
-    if (!picked) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      setFile({
-        data: ev.target.result.split(",")[1],
-        mime_type: picked.type,
-        preview: ev.target.result,
-      });
-    };
-    reader.readAsDataURL(picked);
     e.target.value = "";
+    if (!picked) return;
+    setImageError("");
+    setSending(true);
+    try {
+      const { dataUrl, data: base64, mime_type } = await prepareImage(picked);
+      setFile({ data: base64, mime_type, preview: dataUrl });
+    } catch (err) {
+      setImageError(err.message);
+    } finally {
+      setSending(false);
+    }
   };
 
   const addEmoji = (emoji) => {
@@ -84,7 +88,9 @@ export default function ChatFooter({ onSend }) {
 
           <div className="file-upload-wrapper">
             <input ref={fileRef} type="file" accept="image/*" hidden onChange={handleFile} />
-            {file ? (
+            {sending ? (
+              <span className="ctrl-btn" aria-live="polite"><span className="spinner-border spinner-border-sm" /></span>
+            ) : file ? (
               <>
                 <img src={file.preview} alt="preview" />
                 <button type="button" className="ctrl-btn cancel-btn" aria-label="Remove image" onClick={() => setFile(null)}>
@@ -103,6 +109,10 @@ export default function ChatFooter({ onSend }) {
           </button>
         </div>
       </form>
+
+      {imageError && (
+        <div className="small text-danger px-3 pb-2" role="alert">{imageError}</div>
+      )}
 
       {showPicker && (
         <div className="emoji-picker-wrap">

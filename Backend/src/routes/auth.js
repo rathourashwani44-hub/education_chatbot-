@@ -5,9 +5,9 @@ import rateLimit from 'express-rate-limit';
 import User from '../models/User.js';
 import requireAuth from '../middleware/requireAuth.js';
 import { setAuthCookie, clearAuthCookie } from '../config/token.js';
+import { CLIENT_URL } from '../config/env.js';
 
 const router = Router();
-const CLIENT = process.env.CLIENT_URL;
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -75,17 +75,20 @@ const providers = {
 for (const [name, scope] of Object.entries(providers)) {
   // Step 1: send the browser to the provider
   router.get(`/${name}`, (req, res, next) => {
-    if (!passport._strategy(name)) return res.redirect(`${CLIENT}/signin?error=${name}_not_configured`);
+    if (!passport._strategy(name)) return res.redirect(`${CLIENT_URL}/signin?error=${name}_not_configured`);
     passport.authenticate(name, { scope, session: false })(req, res, next);
   });
 
   // Step 2: provider redirects back here
   router.get(`/${name}/callback`, (req, res, next) => {
     passport.authenticate(name, { session: false }, (err, user) => {
-      if (err?.code === 'no_email') return res.redirect(`${CLIENT}/signin?error=no_email`);
-      if (err || !user) return res.redirect(`${CLIENT}/signin?error=oauth_failed`);
+      if (err?.code === 'no_email') return res.redirect(`${CLIENT_URL}/signin?error=no_email`);
+      if (err || !user) {
+        if (err) console.error(`${name} sign-in failed:`, err.message);
+        return res.redirect(`${CLIENT_URL}/signin?error=oauth_failed`);
+      }
       setAuthCookie(res, user._id);
-      res.redirect(`${CLIENT}/auth/callback`);
+      res.redirect(`${CLIENT_URL}/auth/callback`);
     })(req, res, next);
   });
 }

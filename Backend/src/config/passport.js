@@ -3,10 +3,11 @@ import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import { Strategy as GitHubStrategy } from 'passport-github2';
 import { Strategy as FacebookStrategy } from 'passport-facebook';
 import User from '../models/User.js';
+import { SERVER_URL } from './env.js';
 
-const base = `${process.env.SERVER_URL || 'http://localhost:5000'}/api/auth`;
+const base = `${SERVER_URL}/api/auth`;
 
-
+/** Finds the user by provider id, then by email (linking accounts), or creates a new one. */
 async function findOrCreate(provider, profile, email, avatar) {
   const idField = `${provider}Id`;
 
